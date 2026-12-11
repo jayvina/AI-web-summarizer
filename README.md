@@ -15,44 +15,5 @@ Paste a URL, and the app scrapes the page's text and returns a short AI-written 
 
 The API route also blocks localhost/private IP addresses so it can't be used to reach internal networks.
 
-## Run locally
-
-Requirements: [Node.js 18.18+](https://nodejs.org) and VS Code (or any editor).
-
-### 1. Install
-Open the project folder in VS Code, open the terminal (`Ctrl+` `` ` ``), and run:
-```bash
-npm install
-```
-
-### 2. (Optional) Add an API key
-**No key is needed.** To use Groq instead, create a file named **`.env.local`** in the **project root** (same folder as `package.json`):
-```
-GROQ_API_KEY=your_groq_api_key_here
-```
-(`.env.example` is a template. `.env.local` is gitignored, so it is never pushed.)
-
-### 3. Start the app
-```bash
-npm run dev
-```
-
-Open http://localhost:3000. The frontend and backend run together in this one command; the backend endpoint is `POST http://localhost:3000/api/summarize`.
-
-Test the API directly:
-```bash
-curl -X POST http://localhost:3000/api/summarize \
-  -H "Content-Type: application/json" \
-  -d '{"url":"https://en.wikipedia.org/wiki/Ahmedabad"}'
-```
-
-## Deploy to Vercel
-
-1. Push this repo to GitHub.
-2. Go to https://vercel.com/new and import the repo (framework is auto-detected as Next.js).
-3. Click **Deploy**. (Optionally add `GROQ_API_KEY` under Environment Variables.)
-
-## Limitations
-
-- Only reads server-rendered HTML; pages that need JavaScript to show content, or that block bots, won't work.
-- Very long pages are truncated before summarizing.
+### RUN IT HERE
+https://ai-web-summarizer-indol.vercel.app/
